@@ -4,7 +4,7 @@
     "href": "resultados.html",
     "title": "Resultados del proyecto",
     "section": "",
-    "text": "Un panorama de lo que el Proyecto SpectraPop ha logrado hasta ahora: personas formadas, acervo espectral construido y producción científica. Las cifras de cursos, personas capacitadas, estudiantes asesorados y producción se calculan automáticamente a partir de la página de Publicaciones. Actualizado en septiembre de 2026."
+    "text": "Un panorama de lo que el Proyecto SpectraPop ha logrado hasta ahora: personas formadas, acervo espectral construido y producción científica. Las cifras de cursos, personas capacitadas, estudiantes asesorados y producción se calculan automáticamente a partir de la página de Publicaciones. Actualizado en diciembre de 2026."
   },
   {
     "objectID": "resultados.html#formación-de-personas",
@@ -18,7 +18,7 @@
     "href": "resultados.html#acervo-y-herramientas-espectrales",
     "title": "Resultados del proyecto",
     "section": "Acervo y herramientas espectrales",
-    "text": "Acervo y herramientas espectrales\n\n\n\n3\nAplicaciones web\ndashboard y lectores de espectros\n\n\n\nExplore la biblioteca espectral en la página Biblioteca espectral."
+    "text": "Acervo y herramientas espectrales\n\n\n\n14 066\nEspectros colectados\n\n\n\n1 291\nEjemplares de herbario muestreados\n\n\n\n157\nEspecies con espectros\n\n\n\n34\nGéneros con espectros\n\n\n\n8\nFamilias con espectros\n\n\n\n5\nHerbarios muestreados\n\n\n\n3\nAplicaciones web\ndashboard y lectores de espectros\n\n\n\n3\nMateriales didácticos\n1 en preparación\n\n\n\nExplore la biblioteca espectral en la página Biblioteca espectral."
   },
   {
     "objectID": "resultados.html#producción-científica-y-divulgación",
@@ -326,7 +326,7 @@
     "href": "publicaciones.html#material-instruccional",
     "title": "Publicaciones",
     "section": "Material instruccional",
-    "text": "Material instruccional\n  White DM, NI Ahlstrand, MW Austin, D Bastianelli, S Bazan, K Boughalmi, W Cardinal-McTeague, TLP Couvreur, F Durgante, OM Grace, JA Guzmán Q, K Hansen, M Hopkins, R Jackson, JA Kennedy, S Kothari, AK Lee, É Léveillé-Bourret, JE Meireles, BM Neto-Bradley, CO Nichodemus, NL Quinteros Casaverde, C Rodrigues-Vaz, M Schmull, PS Soltis, D Spalink, CC Vasconcelos, JL Viana, H Tuomisto, T Wells, & J Cavender-Bares. 2025. IHerbSpec Protocol. Zenodo.  DOI 10.5281/zenodo.15849668 \n  Vasconcelos CC & FM Durgante. 2025. R codes and datasets used in the course ‘Herbarium Spectroscopy with MicroNIR: theory and practice’. Zenodo.  DOI 10.5281/zenodo.15531968"
+    "text": "Material instruccional\n  White DM, NI Ahlstrand, MW Austin, D Bastianelli, S Bazan, K Boughalmi, W Cardinal-McTeague, TLP Couvreur, F Durgante, OM Grace, JA Guzmán Q, K Hansen, M Hopkins, R Jackson, JA Kennedy, S Kothari, AK Lee, É Léveillé-Bourret, JE Meireles, BM Neto-Bradley, CO Nichodemus, NL Quinteros Casaverde, C Rodrigues-Vaz, M Schmull, PS Soltis, D Spalink, CC Vasconcelos, JL Viana, H Tuomisto, T Wells, & J Cavender-Bares. 2025. IHerbSpec Protocol. Zenodo.  DOI 10.5281/zenodo.15849668 \n  Vasconcelos CC & FM Durgante. 2025. R codes and datasets used in the course ‘Herbarium Spectroscopy with MicroNIR: theory and practice’. Zenodo.  DOI 10.5281/zenodo.15531968 \n Durgante FM, SR Chaves, KCM Cunha, HL Hadlich, CC Vasconcelos, & MJG Hopkins. 2026. Leitura espectral de exsicatas com espectrômetro NIR portátil: guia prático para herbários [Lectura espectral de ejemplares de herbario con espectrómetro NIR portátil: guía práctica para herbarios]. Versión 2.0. Proyecto SpectraPop, Instituto Nacional de Investigaciones de la Amazonía (INPA), Manaos. En preparación (aún no disponible para descarga)."
   },
   {
     "objectID": "publicaciones.html#participación-en-eventos",

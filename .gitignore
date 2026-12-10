@@ -10,3 +10,5 @@
 
 # Cache do projeto em espanhol (_es)
 /_es/.quarto/
+
+**/*.quarto_ipynb
