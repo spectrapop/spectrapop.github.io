@@ -10,12 +10,12 @@
 
 # Números vindos do dashboard / banco de dados espectral.
 # Deixe vazio para ocultar o cartão.
-herbarios:                5
-familias_com_espectros:   8
-generos_com_espectros:    34
-espectros_coletados:      14066
-especies_com_espectros:   157
-exsicatas:                1291
+herbarios:                7
+familias_com_espectros:   12
+generos_com_espectros:    43
+espectros_coletados:      15607
+especies_com_espectros:   170
+exsicatas:                1309
 
 # Se algum número automático estiver errado, force um valor aqui.
 # Chaves possíveis: artigos, preprints, livros, resumos, palestras, eventos, apps,
