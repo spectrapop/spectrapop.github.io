@@ -93,6 +93,9 @@ resultados_contar <- function(raiz = resultados_raiz()) {
   todos    <- c(cur_reg, mini_reg, disc_reg)
   sem_num  <- sum(!grepl("(Pessoas capaci[a-z]*|People trained): *[0-9]+", todos))
 
+  # Material instrucional (protocolos, guias, códigos): um registro por ícone news.png
+  mat_reg  <- .registros(.secao(L, "Material instrucional", 2), "news")
+
   list(
     cursos_oficiais  = length(cur_reg),
     n_minicursos     = length(mini_reg),
@@ -108,6 +111,8 @@ resultados_contar <- function(raiz = resultados_raiz()) {
     palestras        = .n(.secao(L, "Palestras", 3), "presentation"),
     eventos          = length(unique(ev[nzchar(ev)])),
     apps             = .n(.secao(L, "Aplica", 2), "app"),
+    materiais        = length(mat_reg),
+    materiais_prep   = sum(grepl("prepara", mat_reg, ignore.case = TRUE)),
     doutorado        = sum(niveis == "doutorado", na.rm = TRUE),
     mestrado         = sum(niveis == "mestrado",  na.rm = TRUE),
     graduacao        = sum(niveis == "graduacao", na.rm = TRUE)
@@ -131,6 +136,9 @@ resultados_dados <- function(raiz = resultados_raiz()) {
   r$espectros <- pega("espectros_coletados")
   r$especies  <- pega("especies_com_espectros")
   r$exsicatas <- pega("exsicatas")
+  r$generos   <- pega("generos_com_espectros")
+  r$familias  <- pega("familias_com_espectros")
+  r$herbarios <- pega("herbarios")
   r$atualizado_em <- pega("atualizado_em")
 
   # correções manuais pontuais (bloco "override" do yml)
@@ -169,7 +177,10 @@ resultados_dados <- function(raiz = resultados_raiz()) {
     tr_cursos = "em cursos", tr_mini = "em minicursos",
     tr_disc = c("em disciplina", "em disciplinas"),
     dout = "doutorado", mest = "mestrado", grad = "graduação",
-    apps_d = "dashboard e leitores de espectros"
+    apps_d = "dashboard e leitores de espectros",
+    generos = "Gêneros com espectros", familias = "Famílias com espectros",
+    herbarios = "Herbários amostrados", materiais = "Materiais instrucionais",
+    materiais_d = c("em preparação", "em preparação")
   ),
   en = list(
     sep = ",", mes = month.name,
@@ -186,7 +197,10 @@ resultados_dados <- function(raiz = resultados_raiz()) {
     tr_cursos = "in courses", tr_mini = "in short courses",
     tr_disc = c("in a graduate course", "in graduate courses"),
     dout = "PhD", mest = "MSc", grad = "undergraduate",
-    apps_d = "dashboard and spectra readers"
+    apps_d = "dashboard and spectra readers",
+    generos = "Genera with spectra", familias = "Families with spectra",
+    herbarios = "Herbaria sampled", materiais = "Instructional materials",
+    materiais_d = c("in preparation", "in preparation")
   ),
   # Espanhol (América Latina). Separador de milhar = espaço fino (sem quebra),
   # que evita a confusão ponto/vírgula entre países.
@@ -206,7 +220,10 @@ resultados_dados <- function(raiz = resultados_raiz()) {
     tr_cursos = "en cursos", tr_mini = "en minicursos",
     tr_disc = c("en un curso de posgrado", "en cursos de posgrado"),
     dout = "doctorado", mest = "maestría", grad = "pregrado",
-    apps_d = "dashboard y lectores de espectros"
+    apps_d = "dashboard y lectores de espectros",
+    generos = "Géneros con espectros", familias = "Familias con espectros",
+    herbarios = "Herbarios muestreados", materiais = "Materiales didácticos",
+    materiais_d = c("en preparación", "en preparación")
   )
 )
 
@@ -233,7 +250,11 @@ resultados_data_texto <- function(lang = "pt", hoje = Sys.Date()) {
   livros    = '<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/>',
   resumos   = '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
   palestras = '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>',
-  eventos   = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+  eventos   = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  generos   = '<path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z"/>',
+  familias  = '<path d="M12 21v-6"/><path d="M12 15l-6-5M12 15l6-5M6 10V6M18 10V6M12 15V9"/><circle cx="6" cy="5" r="1.5"/><circle cx="18" cy="5" r="1.5"/><circle cx="12" cy="8" r="1.5"/>',
+  herbarios = '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/>',
+  materiais = '<path d="M4 5c3-1 6-1 8 1v14c-2-2-5-2-8-1z"/><path d="M20 5c-3-1-6-1-8 1v14c2-2 5-2 8-1z"/>'
 )
 
 # ---- cartões ----------------------------------------------------------------
@@ -253,7 +274,8 @@ resultados_cards <- function(r, chaves, lang = "pt") {
     val <- switch(k,
       cursos = r$cursos_total, treinados = r$treinados, estudantes = r$estudantes,
       espectros = r$espectros, especies = r$especies, exsicatas = r$exsicatas,
-      apps = r$apps, artigos = r$artigos, preprints = r$preprints, livros = r$livros,
+      apps = r$apps, generos = r$generos, familias = r$familias, herbarios = r$herbarios,
+      materiais = r$materiais, artigos = r$artigos, preprints = r$preprints, livros = r$livros,
       resumos = r$resumos, palestras = r$palestras, eventos = r$eventos)
     if (is.null(val)) return(NULL)
     det <- switch(k,
@@ -267,6 +289,8 @@ resultados_cards <- function(r, chaves, lang = "pt") {
                      paste(r$graduacao, t$grad)),
       eventos = t$eventos_d,
       apps = t$apps_d,
+      materiais = if (!is.null(r$materiais_prep) && r$materiais_prep > 0)
+        paste(r$materiais_prep, .pl(r$materiais_prep, t$materiais_d)) else character(0),
       character(0))
     det <- paste(.esc(det), collapse = " &middot; ")
     paste0(

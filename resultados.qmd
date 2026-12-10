@@ -26,7 +26,7 @@ resultados_cards(r, c("cursos", "treinados", "estudantes"), lang)
 ```{r}
 #| echo: false
 #| output: asis
-resultados_cards(r, c("espectros", "especies", "exsicatas", "apps"), lang)
+resultados_cards(r, c("espectros", "exsicatas", "especies", "generos", "familias", "herbarios", "apps", "materiais"), lang)
 ```
 
 Explore a biblioteca espectral na página [Biblioteca Espectral](bibliotecaespectral.qmd).
