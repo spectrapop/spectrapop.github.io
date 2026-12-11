@@ -29,7 +29,7 @@ resultados_cards(r, c("cursos", "treinados", "estudantes"), lang)
 resultados_cards(r, c("espectros", "exsicatas", "especies", "generos", "familias", "herbarios", "apps", "materiais"), lang)
 ```
 
-Explore the spectral library on the [Spectral Library](spectral-library.qmd) page.
+Explore the spectral library on the [Spectral Library](https://spectrapop.shinyapps.io/dashboard/?lang=en){target="_blank"} page.
 
 ## Scientific output and outreach
 

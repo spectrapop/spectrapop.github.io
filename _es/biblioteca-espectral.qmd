@@ -1,16 +1,8 @@
 ---
-title: "Biblioteca espectral"
-format:
-  html:
-    theme: [cosmo, ../custom.scss]
-editor:
-  markdown:
-    wrap: 72
+title: Biblioteca espectral
+toc: false
 ---
 
-<iframe
-  src="https://spectrapop.shinyapps.io/dashboard/"
-  width="130%"
-  height="1000px"
-  style="border:none; border-radius:8px;">
-</iframe>
+<meta http-equiv="refresh" content="0; url=https://spectrapop.shinyapps.io/dashboard/?lang=es">
+
+Abriendo la Biblioteca espectral... Si no se abre, [haga clic aquí](https://spectrapop.shinyapps.io/dashboard/?lang=es).

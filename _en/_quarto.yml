@@ -20,9 +20,9 @@ website:
       - icon: translate
         aria-label: "Language"
         menu:
-          - text: "🇧🇷 Português"
+          - text: "Português"
             href: ../index.html
-          - text: "🇺🇸 English"
+          - text: "English"
             href: index.qmd
           - text: "Español"
             href: ../es/index.html
@@ -56,7 +56,8 @@ website:
         href: publications.qmd
 
       - text: "Spectral Library"
-        href: spectral-library.qmd
+        href: https://spectrapop.shinyapps.io/dashboard/?lang=en
+        target: _blank
 
       - text: "INPA Herbarium"
         href: inpa-herbarium.qmd

@@ -29,7 +29,7 @@ resultados_cards(r, c("cursos", "treinados", "estudantes"), lang)
 resultados_cards(r, c("espectros", "exsicatas", "especies", "generos", "familias", "herbarios", "apps", "materiais"), lang)
 ```
 
-Explore la biblioteca espectral en la página [Biblioteca espectral](biblioteca-espectral.qmd).
+Explore la biblioteca espectral en la página [Biblioteca espectral](https://spectrapop.shinyapps.io/dashboard/?lang=es){target="_blank"}.
 
 ## Producción científica y divulgación
 
